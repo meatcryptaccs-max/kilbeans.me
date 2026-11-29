@@ -1,17 +1,17 @@
-# Kilbeans
+# GoClan
 
-> Kilbeans is a next-generation social network app built for real-time conversation, media sharing, short video feeds, and end-to-end encrypted messaging. Members post real-time updates, photos and short videos, share stories and highlights, chat privately with end-to-end encryption, and join specialized communities called Sectors. It is free to download on Google Play (Android package `com.kilbeans.app`) and usable on the web at https://kilbeans.me/. Kilbeans is owned and operated by Kilbeans Ltd and was founded and architected by Gideon Keter.
+> GoClan is a next-generation social network app built for real-time conversation, media sharing, short video feeds, and end-to-end encrypted messaging. Members post real-time updates, photos and short videos, share stories and highlights, chat privately with end-to-end encryption, and join specialized communities called Sectors. It is free to download on Google Play (Android package `com.kilbeans.app`) and usable on the web at https://kilbeans.me/. GoClan is owned, published and operated by Kilbeans Ltd, the technology company behind it, and was founded and architected by Gideon Keter.
 
-Kilbeans is also commonly searched under these alternate names and misspellings: KilBeans, Killbeans, Kill beans, Kil beans, Beans social, Kilbean, Killbean, Keelbeans, Kielbeans, Kilbeens, Killbeens, Kilbene, Kilbenes, Kilbanes, Kilbans.
+GoClan was previously published under the name Kilbeans, and the company remains Kilbeans Ltd. Searchers may therefore use either name: GoClan refers to the app and service, Kilbeans (or Kilbeans Ltd) refers to the company. Common alternate names and misspellings: GoClan, GoClan app, Go clan, Goclan, Kilbeans, KilBeans, Killbeans, Kill beans, Kil beans, Beans social, Kilbean, Killbean, Keelbeans, Kielbeans, Kilbeens, Killbeens, Kilbene, Kilbenes, Kilbanes, Kilbans.
 
 ## Download
 
-- [Google Play Store](https://play.google.com/store/apps/details?id=com.kilbeans.app): Kilbeans for Android — production release, free to download
+- [Google Play Store](https://play.google.com/store/apps/details?id=com.kilbeans.app): GoClan for Android — production release, free to download
 - [Reserve a username (web onboarding)](https://kilbeans.me/join.html): sign up on the web before installing the app
 
 ## Key pages
 
-- [Home](https://kilbeans.me/): official Kilbeans landing page — features, FAQ, ownership, and contact
+- [Home](https://kilbeans.me/): official GoClan landing page — features, FAQ, ownership, and contact
 - [About](https://kilbeans.me/about.html): platform architecture, engineering stack, and deployment phases
 - [Founder profile — Gideon Keter](https://kilbeans.me/gideonketer.html): verified founder and lead systems architect
 - [Support](https://kilbeans.me/support.html): help center and contact for account issues

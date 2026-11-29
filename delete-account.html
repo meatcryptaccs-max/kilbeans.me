@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete Account - Kilbeans</title>
-        <meta name="description" content="Delete your Kilbeans account (Kilbeans Ltd) — permanent deactivation with 30-day data purge window. Verify with a one-time code.">
+    <title>Delete Account - GoClan</title>
+        <meta name="description" content="Delete your GoClan account (by Kilbeans Ltd) — permanent deactivation with 30-day data purge window. Verify with a one-time code.">
     <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png">
     <link rel="apple-touch-icon" href="/assets/logo.png">
     <link rel="canonical" href="https://kilbeans.me/delete-account.html">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Kilbeans">
-    <meta property="og:title" content="Delete Account - Kilbeans">
-    <meta property="og:description" content="Request permanent deletion of your Kilbeans account and data.">
+    <meta property="og:site_name" content="GoClan">
+    <meta property="og:title" content="Delete Account - GoClan">
+    <meta property="og:description" content="Request permanent deletion of your GoClan account and data. GoClan is published by Kilbeans Ltd.">
     <meta property="og:url" content="https://kilbeans.me/delete-account.html">
     <meta property="og:image" content="https://kilbeans.me/assets/og-cover.png">
     <meta property="og:image:type" content="image/png">
@@ -22,8 +22,8 @@
         <meta property="og:locale" content="en_US">
     <meta name="robots" content="noindex, nofollow">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Delete Account - Kilbeans">
-    <meta name="twitter:description" content="Request permanent deletion of your Kilbeans account and data.">
+    <meta name="twitter:title" content="Delete Account - GoClan">
+    <meta name="twitter:description" content="Request permanent deletion of your GoClan account and data. GoClan is published by Kilbeans Ltd.">
     <meta name="twitter:image" content="https://kilbeans.me/assets/og-cover.png">
     <script type="application/ld+json">
     {
@@ -33,15 +33,16 @@
           "@type": "WebSite",
           "@id": "https://kilbeans.me/#website",
           "url": "https://kilbeans.me/",
-          "name": "Kilbeans",
+          "name": "GoClan",
+          "alternateName": ["Kilbeans", "KilBeans", "Kilbeans App"],
           "publisher": { "@id": "https://kilbeans.me/#organization" }
         },
         {
           "@type": "WebPage",
           "@id": "https://kilbeans.me/delete-account.html#webpage",
           "url": "https://kilbeans.me/delete-account.html",
-          "name": "Delete Account - Kilbeans",
-          "description": "Delete your Kilbeans account (operated by Kilbeans Ltd) with a 30-day data purge window.",
+          "name": "Delete Account - GoClan",
+          "description": "Delete your GoClan account (the app is operated by Kilbeans Ltd) with a 30-day data purge window.",
           "isPartOf": { "@id": "https://kilbeans.me/#website" },
           "publisher": { "@id": "https://kilbeans.me/#organization" },
           "breadcrumb": { "@id": "https://kilbeans.me/delete-account.html#breadcrumb" },
@@ -51,7 +52,7 @@
           "@type": "BreadcrumbList",
           "@id": "https://kilbeans.me/delete-account.html#breadcrumb",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Kilbeans", "item": "https://kilbeans.me/" },
+            { "@type": "ListItem", "position": 1, "name": "GoClan", "item": "https://kilbeans.me/" },
             { "@type": "ListItem", "position": 2, "name": "Delete Account", "item": "https://kilbeans.me/delete-account.html" }
           ]
         },
@@ -67,8 +68,9 @@
         {
           "@type": "SoftwareApplication",
           "@id": "https://kilbeans.me/#application",
-          "name": "Kilbeans",
-          "url": "https://kilbeans.me",
+          "name": "GoClan",
+          "alternateName": ["Kilbeans", "KilBeans", "Kilbeans App"],
+          "url": "https://kilbeans.me/",
           "operatingSystem": "Android, iOS, Web",
           "applicationCategory": ["SocialNetworkingApplication", "UtilitiesApplication"],
           "softwareVersion": "2.0",
@@ -79,7 +81,8 @@
       ]
     }
     </script>
-    <meta property="og:image:alt" content="Delete Account — Kilbeans account deletion by Kilbeans Ltd">
+    <meta property="og:image:alt" content="Delete Account — GoClan account deletion, GoClan by Kilbeans Ltd">
+    <style>
         :root {
             --primary: #3b82f6; /* Premium Blue */
             --danger: #ef4444; /* High-Visibility Red */
@@ -231,7 +234,7 @@
 <a class="skip-link" href="#content">Skip to main content</a>
 
 <div class="delete-container" id="content" tabindex="-1">
-    <h1>Delete Kilbeans Account</h1>
+    <h1>Delete GoClan Account</h1>
     
     <div class="warning-box">
         <strong>Terminal Action:</strong> This will permanently purge your profile, reels, and data from our ecosystem. This cannot be undone after the 30-day grace period.
@@ -273,11 +276,11 @@
             <strong>Deletion Scheduled</strong><br>
             Your account is now deactivated and hidden.
         </div>
-        <p class="instruction">Data will be terminally purged in 30 days. To cancel, simply log back into the Kilbeans app before then.</p>
+        <p class="instruction">Data will be terminally purged in 30 days. To cancel, simply log back into the GoClan app before then.</p>
     </div>
 
     <div class="footer-links">
-        <p>Changed your mind? <a href="https://github.com/Stylishklavy/legal/edit/main/Privacy.html">Back to Privacy Policy</a></p>
+        <p>Changed your mind? <a href="/privacy.html">Back to Privacy Policy</a></p>
     </div>
 </div>
 
@@ -303,10 +306,15 @@
                 body: JSON.stringify({ email })
             });
             
+            if (!response.ok) {
+                const detail = await response.json().catch(() => null);
+                throw new Error((detail && (detail.message || detail.error)) || `the server replied ${response.status}`);
+            }
+
             document.getElementById('step1').classList.add('hidden');
             document.getElementById('step2').classList.remove('hidden');
         } catch (err) {
-            alert("Connection error. Check your internet and try again.");
+            alert(`Could not send a code: ${err.message}\n\nCheck your connection, or delete from the app under Settings, and try again.`);
             btnRequest.innerText = "Send Code";
             btnRequest.classList.remove('loading');
         }
@@ -344,7 +352,7 @@
     });
 </script>
 <p style="text-align: center; font-size: 0.85rem; margin-top: 2rem;">
-  <a href="https://play.google.com/store/apps/details?id=com.kilbeans.app" rel="noopener">Get Kilbeans on Google Play</a>
+  <a href="https://play.google.com/store/apps/details?id=com.kilbeans.app" rel="noopener">Get GoClan on Google Play</a>
 </p>
 </body>
 </html>

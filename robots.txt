@@ -1,4 +1,4 @@
-# Kilbeans — https://kilbeans.me
+# GoClan — https://kilbeans.me (app published by Kilbeans Ltd)
 # Public brand, product, ownership, and legal pages are fully crawlable —
 # including classic search engines and AI discovery/answer engines — so the
 # app stays findable and its entity metadata stays verifiable in search results
