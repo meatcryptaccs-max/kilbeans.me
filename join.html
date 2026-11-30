@@ -368,11 +368,11 @@
 
 <script>
   (function () {
-    // Join endpoint — mounted at /api/v1/join in Node/Server
-    // (server.js → routes/enrollmentRoutes.js → enrollmentController.join).
-    // It writes to the `enrollments` Firestore collection, which is the same
-    // list the admin panel's Enrollments screen reads.
-    const JOIN_ENDPOINT = 'https://api.kilbeans.me/api/v1/join';
+    // Join endpoint - POST /api/v1/join on the Go API (server-go), which is
+    // what runs in production now. It writes the same enrollment row the admin
+    // panel's Enrollments screen reads. `api.kilbeans.me` is the retired Node
+    // host and is switched off, so it must not be named here.
+    const JOIN_ENDPOINT = 'https://gocum.kilbeans.me/api/v1/join';
 
     const form = document.getElementById('joinForm');
     const status = document.getElementById('status');
