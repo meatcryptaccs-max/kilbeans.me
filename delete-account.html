@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delete Account - GoClan</title>
-        <meta name="description" content="Delete your GoClan account (by Kilbeans Ltd) — permanent deactivation with 30-day data purge window. Verify with a one-time code.">
+        <meta name="description" content="Delete your GoClan account (by Kilbeans Ltd) — request a one-time code by email and confirm permanent removal of your profile, posts and reels.">
     <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png">
     <link rel="apple-touch-icon" href="/assets/logo.png">
-    <link rel="canonical" href="https://kilbeans.me/delete-account.html">
+    <link rel="canonical" href="https://gocum.kilbeans.me/delete-account.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="GoClan">
     <meta property="og:title" content="Delete Account - GoClan">
     <meta property="og:description" content="Request permanent deletion of your GoClan account and data. GoClan is published by Kilbeans Ltd.">
-    <meta property="og:url" content="https://kilbeans.me/delete-account.html">
-    <meta property="og:image" content="https://kilbeans.me/assets/og-cover.png">
+    <meta property="og:url" content="https://gocum.kilbeans.me/delete-account.html">
+    <meta property="og:image" content="https://gocum.kilbeans.me/assets/og-cover.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -31,8 +31,8 @@
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": "https://kilbeans.me/#website",
-          "url": "https://kilbeans.me/",
+          "@id": "https://gocum.kilbeans.me/#website",
+          "url": "https://gocum.kilbeans.me/",
           "name": "GoClan",
           "alternateName": ["Kilbeans", "KilBeans", "Kilbeans App"],
           "publisher": { "@id": "https://kilbeans.me/#organization" }
@@ -42,7 +42,7 @@
           "@id": "https://kilbeans.me/delete-account.html#webpage",
           "url": "https://kilbeans.me/delete-account.html",
           "name": "Delete Account - GoClan",
-          "description": "Delete your GoClan account (the app is operated by Kilbeans Ltd) with a 30-day data purge window.",
+          "description": "Delete your GoClan account (the app is operated by Kilbeans Ltd) by confirming a one-time email code; the deletion is permanent.",
           "isPartOf": { "@id": "https://kilbeans.me/#website" },
           "publisher": { "@id": "https://kilbeans.me/#organization" },
           "breadcrumb": { "@id": "https://kilbeans.me/delete-account.html#breadcrumb" },
@@ -50,10 +50,10 @@
         },
         {
           "@type": "BreadcrumbList",
-          "@id": "https://kilbeans.me/delete-account.html#breadcrumb",
+          "@id": "https://gocum.kilbeans.me/delete-account.html#breadcrumb",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "GoClan", "item": "https://kilbeans.me/" },
-            { "@type": "ListItem", "position": 2, "name": "Delete Account", "item": "https://kilbeans.me/delete-account.html" }
+            { "@type": "ListItem", "position": 1, "name": "GoClan", "item": "https://gocum.kilbeans.me/" },
+            { "@type": "ListItem", "position": 2, "name": "Delete Account", "item": "https://gocum.kilbeans.me/delete-account.html" }
           ]
         },
         {
@@ -206,6 +206,22 @@
             text-align: center;
         }
 
+        /* A quiet action beside a destructive one: re-sending the code must not
+           look like a second Confirm button. */
+        .btn-quiet {
+            width: 100%;
+            margin-top: 14px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .btn-quiet:hover { color: var(--text-main); }
+        .btn-quiet:disabled { opacity: 0.55; cursor: default; text-decoration: none; }
+
         /* Skeleton loader effect for buttons during fetch */
         .loading { opacity: 0.7; pointer-events: none; }
 
@@ -237,12 +253,12 @@
     <h1>Delete GoClan Account</h1>
     
     <div class="warning-box">
-        <strong>Terminal Action:</strong> This will permanently purge your profile, reels, and data from our ecosystem. This cannot be undone after the 30-day grace period.
+        <strong>Terminal Action:</strong> Confirming with the emailed code permanently removes your GoClan profile, posts, reels and messages from our servers. There is no grace period and nothing to undo once you confirm.
     </div>
 
     <!-- STEP 1: Request Code -->
     <div id="step1">
-        <p class="instruction">Enter your email to receive a secure verification code.</p>
+        <p class="instruction">Enter the email on your GoClan account and we will send a 6-digit code. It expires in 15 minutes.</p>
         
         <form id="requestForm">
             <div class="form-group">
@@ -268,15 +284,16 @@
             </div>
             <button type="submit" class="btn-delete">Confirm Account Deletion</button>
         </form>
+        <button type="button" class="btn-quiet" id="btn-resend">Didn't get it? Send a new code</button>
     </div>
 
     <!-- STEP 3: Success -->
     <div id="step3" class="hidden">
         <div class="success-box">
-            <strong>Deletion Scheduled</strong><br>
-            Your account is now deactivated and hidden.
+            <strong>Account Deleted</strong><br>
+            Your GoClan account has been closed and its data removed.
         </div>
-        <p class="instruction">Data will be terminally purged in 30 days. To cancel, simply log back into the GoClan app before then.</p>
+        <p class="instruction">Any GoClan app still signed in to this account will stop working within a few minutes. If you need a copy of your data, email <a href="mailto:support@kilbeans.me">support@kilbeans.me</a> and reference the address you deleted.</p>
     </div>
 
     <div class="footer-links">
@@ -290,40 +307,64 @@
     const requestForm = document.getElementById('requestForm');
     const verifyForm = document.getElementById('verifyForm');
     const btnRequest = document.getElementById('btn-request');
-    
-    requestForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = document.getElementById('email').value;
-        document.getElementById('displayEmail').innerText = email;
-        
-        btnRequest.innerText = "Sending...";
-        btnRequest.classList.add('loading');
+    const btnResend = document.getElementById('btn-resend');
+    const emailInput = document.getElementById('email');
+    const reasonInput = document.getElementById('reason');
+
+    // The server's own sentence is the useful one: "Email delivery is not
+    // configured on this server.", a cooldown and a burnt code are three
+    // different problems with three different fixes, and a generic "check your
+    // connection" hides all three. A body that is not JSON (a proxy error page,
+    // for instance) falls back to the status code.
+    async function serverMessage(response) {
+        const detail = await response.json().catch(() => null);
+        if (detail && (detail.message || detail.error)) return detail.message || detail.error;
+        return `the server replied ${response.status}`;
+    }
+
+    // One function, two callers: the Send Code button and the resend link post the
+    // same body, and the server throttles repeat sends per address.
+    async function requestCode(button) {
+        const email = emailInput.value;
+        const label = button.innerText;
+
+        button.innerText = "Sending...";
+        button.classList.add('loading');
 
         try {
             const response = await fetch(`${API_BASE_URL}/api/v1/app/account/request-deletion`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email })
+                // Logged by the server, never stored. Optional in the UI.
+                body: JSON.stringify({ email, reason: reasonInput.value.trim() })
             });
-            
-            if (!response.ok) {
-                const detail = await response.json().catch(() => null);
-                throw new Error((detail && (detail.message || detail.error)) || `the server replied ${response.status}`);
-            }
 
+            if (!response.ok) throw new Error(await serverMessage(response));
+
+            // The server answers the same sentence whether or not the address is
+            // registered, so the page must not promise the code is on its way.
+            document.getElementById('displayEmail').innerText = email;
             document.getElementById('step1').classList.add('hidden');
             document.getElementById('step2').classList.remove('hidden');
+            btnResend.disabled = false;
         } catch (err) {
-            alert(`Could not send a code: ${err.message}\n\nCheck your connection, or delete from the app under Settings, and try again.`);
-            btnRequest.innerText = "Send Code";
-            btnRequest.classList.remove('loading');
+            alert(`Could not send a code: ${err.message}\n\nYou can also delete from the GoClan app under Settings, or write to support@kilbeans.me.`);
+            button.innerText = label;
+            button.classList.remove('loading');
         }
+    }
+
+    requestForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        requestCode(btnRequest);
     });
+
+    btnResend.addEventListener('click', () => requestCode(btnResend));
 
     verifyForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const otp = document.getElementById('otp').value;
-        const email = document.getElementById('email').value;
+        const email = emailInput.value;
         const btnVerify = e.target.querySelector('button');
 
         btnVerify.innerText = "Processing...";
@@ -335,17 +376,26 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, otp })
             });
-            
+
             if (response.ok) {
                 document.getElementById('step2').classList.add('hidden');
                 document.getElementById('step3').classList.remove('hidden');
-            } else {
-                alert("Invalid or expired code. Please check your email.");
-                btnVerify.innerText = "Confirm Account Deletion";
-                btnVerify.classList.remove('loading');
+                // The account is gone; nothing on this page may be submitted again.
+                verifyForm.reset();
+                btnVerify.disabled = true;
+                btnResend.disabled = true;
+                return;
             }
+
+            // Five wrong submissions burn a code and the server says so. The only
+            // way forward is a fresh code, so step 2 stays open and the resend link
+            // is right below it.
+            const detail = await serverMessage(response);
+            alert(`Could not confirm the deletion: ${detail}\n\nUse "Send a new code" below to start again.`);
+            btnVerify.innerText = "Confirm Account Deletion";
+            btnVerify.classList.remove('loading');
         } catch (err) {
-            alert("Verification failed. Please try again later.");
+            alert(`Verification failed: ${err.message}\n\nCheck your connection and try again.`);
             btnVerify.innerText = "Confirm Account Deletion";
             btnVerify.classList.remove('loading');
         }
